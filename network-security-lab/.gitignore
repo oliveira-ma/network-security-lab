@@ -49,6 +49,11 @@ build/
 *.qcow2
 *.raw
 
+# Virtual machine snapshots and runtime files
+infrastructure/kvm/**/*.qcow2
+infrastructure/kvm/**/*.img
+infrastructure/kvm/**/*.snapshot
+
 # VirtualBox
 *.vdi
 *.vmdk
@@ -89,6 +94,39 @@ Thumbs.db
 # Laboratory generated files
 # ==========================================================
 
-captures/*
-backups/*
-images/*
+captures/
+backups/
+
+# ==========================================================
+# Environment variables and secrets
+# ==========================================================
+
+.env
+.env.*
+*.secret
+*.key
+*.pem
+*.crt
+
+# ==========================================================
+# Tools and laboratory cache
+# ==========================================================
+
+.cache/
+.tmp/
+tmp/
+
+# ==========================================================
+# KVM / libvirt
+# ==========================================================
+
+*.xml~
+*.vagrant/
+
+# ==========================================================
+# Test reports
+# ==========================================================
+
+.pytest_cache/
+.coverage
+htmlcov/
